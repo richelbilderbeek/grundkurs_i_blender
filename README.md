@@ -6,6 +6,9 @@ Beginner Blender course in Swedish, by Björn Engström.
 
  * [Download PDF](blenderkurs.pdf)
 
+- [Download book 1 (.pdf)](blenderkurs_bok_1.pdf)
+- [Download book 2 (.pdf)](blenderkurs_bok_2.pdf)
+
 ## FAQ
 
 ### In which courses is this book used?
