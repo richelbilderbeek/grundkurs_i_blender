@@ -1,0 +1,163 @@
+/*
+ * Blender / 3D drawing theme for the Grundkurs i Blender website.
+ *
+ * Ideas used:
+ *  - Colours: Blender's dark grey interface and its orange selection colour
+ *  - Header: Blender's header bar, with a slowly spinning 3D cursor
+ *  - Content background: the 3D viewport floor grid,
+ *    with the red X axis and green Y axis
+ *  - Headings: the orange outline of a selected object,
+ *    and the X/Y/Z axis colours
+ *  - Images: selected objects (orange outline)
+ */
+
+:root {
+  --blender-orange: #f5792a;
+  --blender-orange-light: #ffaf29;
+  --blender-ui-dark: #2b2b2b;
+  --blender-ui-darker: #1d1d1d;
+  --blender-ui-mid: #3d3d3d;
+  --x-axis-red: #ff3352;
+  --y-axis-green: #8bdc00;
+  --z-axis-blue: #2890ff;
+  --viewport-grid: rgba(0, 0, 0, 0.05);
+  --viewport-grid-major: rgba(0, 0, 0, 0.08);
+}
+
+[data-md-color-scheme="slate"] {
+  --viewport-grid: rgba(255, 255, 255, 0.04);
+  --viewport-grid-major: rgba(255, 255, 255, 0.07);
+}
+
+/* Colours used by the theme itself */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--blender-ui-dark);
+  --md-primary-fg-color--light: var(--blender-ui-mid);
+  --md-primary-fg-color--dark: var(--blender-ui-darker);
+  --md-accent-fg-color: var(--blender-orange);
+  --md-typeset-a-color: #d0611a;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--blender-orange-light);
+  --md-default-bg-color: #232323;
+}
+
+/* Header: Blender's header bar */
+.md-header {
+  position: relative;
+  background: linear-gradient(to bottom, #3a3a3a, var(--blender-ui-dark));
+  border-bottom: 1px solid #000;
+}
+
+/* The 3D cursor: a red and white ring with a cross-hair */
+.md-header::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#000, #000) center / 1px 100% no-repeat,
+    linear-gradient(#000, #000) center / 100% 1px no-repeat,
+    conic-gradient(#ff3333 0 25%, #fff 0 50%, #ff3333 0 75%, #fff 0);
+  -webkit-mask: radial-gradient(circle, #000 0 1.5px, transparent 2px 4.5px, #000 5px);
+  mask: radial-gradient(circle, #000 0 1.5px, transparent 2px 4.5px, #000 5px);
+  animation: spin-3d-cursor 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin-3d-cursor {
+  to { transform: rotate(360deg); }
+}
+
+/* Tabs: Blender's workspace tabs (Layout, Modeling, ...) */
+.md-tabs {
+  background-color: var(--blender-ui-darker);
+}
+
+.md-tabs__link--active {
+  color: #fff;
+  opacity: 1;
+}
+
+.md-tabs__item--active {
+  background-color: #4772b3;
+  border-radius: 4px 4px 0 0;
+}
+
+.md-tabs__link:hover {
+  color: var(--blender-orange-light);
+  opacity: 1;
+}
+
+/* Content background: the floor grid of the 3D viewport,
+   with the red X axis along the bottom and the green Y axis on the left */
+.md-main {
+  background-image:
+    linear-gradient(var(--viewport-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--viewport-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--viewport-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--viewport-grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  box-shadow:
+    inset 3px 0 0 rgba(139, 220, 0, 0.35),
+    inset 0 -3px 0 rgba(255, 51, 82, 0.35);
+}
+
+/* h1: the orange outline of the active (selected) object */
+.md-typeset h1 {
+  font-weight: 700;
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  border: 2px solid var(--blender-orange-light);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--blender-orange);
+}
+
+/* h2, h3, h4: the X, Y and Z axis colours */
+.md-typeset h2 {
+  border-left: 0.3em solid var(--x-axis-red);
+  padding-left: 0.5em;
+}
+
+.md-typeset h3 {
+  border-left: 0.25em solid var(--y-axis-green);
+  padding-left: 0.5em;
+}
+
+.md-typeset h4 {
+  border-left: 0.2em solid var(--z-axis-blue);
+  padding-left: 0.5em;
+}
+
+/* Images: selected objects */
+.md-typeset img:not(.twemoji):not([src*="logo"]) {
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--blender-orange);
+}
+
+/* Code blocks and keyboard keys: Blender's text editor and shortcuts */
+.md-typeset pre > code {
+  border-left: 4px solid var(--blender-orange);
+}
+
+.md-typeset kbd {
+  background-color: var(--blender-ui-mid);
+  color: #eee;
+  box-shadow: 0 2px 0 #111;
+}
+
+/* Footer: Blender's status bar */
+.md-footer {
+  background-color: var(--blender-ui-darker);
+  border-top: 1px solid #000;
+}
+
+/* Respect users that do not want moving things */
+@media (prefers-reduced-motion: reduce) {
+  .md-header::after { animation: none; }
+}

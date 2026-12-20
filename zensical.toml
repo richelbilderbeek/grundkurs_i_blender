@@ -24,6 +24,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Blender / 3D drawing theme, see docs/stylesheets/blender.css
+extra_css = [
+  "stylesheets/blender.css",
+]
+
 nav = [
   { "Välkommen" = "index.md" },
 ]
