@@ -31,6 +31,8 @@ extra_css = [
 
 nav = [
   { "Välkommen" = "index.md" },
+  { "Bok 1" = "bok_1.md" },
+  { "Bok 2" = "bok_2.md" },
 ]
 
 [project.theme]

@@ -2,3 +2,10 @@
 # Zensical website build output
 /site/
 .cache/
+
+# Machine-generated from the PDF files by scripts/convert_pdfs_to_markdown.py,
+# created by the CI script that builds the website
+/docs/bok_1.md
+/docs/bok_2.md
+/docs/bok_1_images/
+/docs/bok_2_images/
